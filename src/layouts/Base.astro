@@ -23,7 +23,7 @@ const {
   image = '/og.png',
   hex = false,
 } = Astro.props;
-const fullTitle = title ? `${title} - Gustav Vising` : 'Gustav Vising';
+const fullTitle = title ? `${title} - Gustav Vising` : 'Gustav Vising - Cybersäkerhetskonsult';
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site);
 const ogImage = new URL(image, Astro.site);
 ---
@@ -41,7 +41,7 @@ const ogImage = new URL(image, Astro.site);
     <link rel="alternate" type="application/atom+xml" title="Gustav Vising" href="/feed.xml" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="Gustav Vising" />
-    <meta property="og:title" content={title ?? 'Gustav Vising'} />
+    <meta property="og:title" content={title ?? 'Gustav Vising – Cybersäkerhetskonsult'} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
