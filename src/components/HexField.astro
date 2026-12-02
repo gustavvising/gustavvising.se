@@ -6,22 +6,41 @@
   <div class="hex-vignette"></div>
 </div>
 
+<style>
+  .hex-field {
+    --hex-inset: 4px;
+  }
+  .hex-base {
+    margin: 0;
+    padding: var(--hex-inset);
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+</style>
+
 <script>
   const base = document.getElementById('hex-base') as HTMLElement;
   const ops = ['48 89 5C 24 08','48 83 EC 20','48 8B D9','FF 15 8A 10 00 00','E8 44 12 00 00','85 C0','74 11','75 05','48 8D 4C 24 30','90','CC','31 C0','C3','41 57','0F 1F 44 00 00','48 31 C9','4C 8B C8','EB FE'];
 
-  // seeded PRNG so the dump is stable between reloads
-  let s = 0x7d895397;
-  const rnd = () => ((s = (Math.imul(s ^ (s >>> 15), 2246822507) + 0x6d2b79f5) | 0), ((s >>> 0) % 10000) / 10000);
+  const CHAR_W = 6.6;
+  const LINE_H = 16;
 
   function build() {
-    const rows = Math.ceil(window.innerHeight / 16) + 1;
-    const cols = Math.ceil(window.innerWidth / 6.6) + 2;
+    let s = 0x7d895397;
+    const rnd = () => ((s = (Math.imul(s ^ (s >>> 15), 2246822507) + 0x6d2b79f5) | 0), ((s >>> 0) % 10000) / 10000);
+
+    const inset = parseFloat(getComputedStyle(base).paddingLeft) || 0;
+    const w = window.innerWidth - inset * 2;
+    const h = window.innerHeight - inset * 2;
+
+    const rows = Math.ceil(h / LINE_H) + 1;
+    const cols = Math.floor(w / CHAR_W);
+
     let out = '';
     for (let i = 0; i < rows; i++) {
       let line = '0x00007FF6' + (0x200000 + i * 16).toString(16).toUpperCase() + '  ';
       while (line.length < cols) line += ops[Math.floor(rnd() * ops.length)] + '  ';
-      out += line.slice(0, cols) + '\n';
+      out += line.slice(0, cols).trimEnd() + '\n';
     }
     base.textContent = out;
   }
